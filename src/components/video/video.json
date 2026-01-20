@@ -1,0 +1,38 @@
+{
+  "collectionName": "videos",
+  "info": {
+    "displayName": "Vidéo",
+    "icon": "play-circle",
+    "description": "Composant pour intégrer des vidéos dans les articles"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true,
+      "regex": "^(https?:\\/\\/)?(www\\.)?(youtube\\.com|youtu\\.be|dailymotion\\.com|vimeo\\.com|youtube-nocookie\\.com)\\/.*$"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["youtube", "vimeo", "dailymotion", "other"],
+      "default": "youtube",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "duree": {
+      "type": "string",
+      "description": "Durée au format HH:MM:SS"
+    },
+    "miniature": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

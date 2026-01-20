@@ -1,0 +1,25 @@
+{
+  "kind": "singleType",
+  "collectionName": "stats",
+  "info": {
+    "singularName": "stats",
+    "pluralName": "stats",
+    "displayName": "Statistiques",
+    "description": "Statistiques du site Scoop Afrique"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "articles": {
+      "type": "json"
+    },
+    "media": {
+      "type": "json"
+    },
+    "lastUpdated": {
+      "type": "datetime"
+    }
+  }
+}

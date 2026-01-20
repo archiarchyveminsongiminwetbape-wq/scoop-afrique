@@ -1,0 +1,88 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Article",
+    "description": "Articles du site Scoop Afrique"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titre": {
+      "type": "string",
+      "required": true,
+      "minLength": 5,
+      "maxLength": 255
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "titre"
+    },
+    "contenu": {
+      "type": "richtext",
+      "required": true
+    },
+    "resume": {
+      "type": "text",
+      "required": true,
+      "maxLength": 300
+    },
+    "date_publication": {
+      "type": "datetime",
+      "default": "now"
+    },
+    "est_a_la_une": {
+      "type": "boolean",
+      "default": false
+    },
+    "image_principale": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "galerie": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "categorie": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::categorie.categorie",
+      "inversedBy": "articles"
+    },
+    "auteur": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::auteur.auteur",
+      "inversedBy": "articles"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "mappedBy": "articles"
+    },
+    "videos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "video.video"
+    },
+    "temps_lecture": {
+      "type": "integer",
+      "description": "Temps de lecture estimé en minutes"
+    },
+    "statut": {
+      "type": "enumeration",
+      "enum": ["brouillon", "en_relecture", "publie", "archive"],
+      "default": "brouillon",
+      "required": true
+    }
+  }
+}

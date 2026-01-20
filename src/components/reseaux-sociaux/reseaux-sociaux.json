@@ -1,0 +1,27 @@
+{
+  "collectionName": "reseaux_sociaux",
+  "info": {
+    "displayName": "Réseaux Sociaux",
+    "description": "Liens vers les profils sociaux d'un auteur"
+  },
+  "options": {},
+  "attributes": {
+    "plateforme": {
+      "type": "enumeration",
+      "enum": [
+        "facebook",
+        "twitter",
+        "linkedin",
+        "instagram",
+        "youtube",
+        "tiktok",
+        "site_web"
+      ],
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

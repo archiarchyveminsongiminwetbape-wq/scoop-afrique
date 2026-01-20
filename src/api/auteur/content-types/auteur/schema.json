@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "auteurs",
+  "info": {
+    "singularName": "auteur",
+    "pluralName": "auteurs",
+    "displayName": "Auteur",
+    "description": "Auteurs des articles et contenus"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "biographie": {
+      "type": "richtext"
+    },
+    "email": {
+      "type": "email",
+      "unique": true
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "articles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::article.article",
+      "mappedBy": "auteur"
+    },
+    "fonction": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "reseaux_sociaux": {
+      "type": "component",
+      "repeatable": true,
+      "component": "reseaux-sociaux.reseaux-sociaux"
+    }
+  }
+}
